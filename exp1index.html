@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Admission Form</title>
+<style>
+body {
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+.form-container {
+  width: 300px;
+}
+.form-group {
+  margin-bottom: 10px;
+}
+.error-message {
+  color: red;
+  font-size: 12px;
+}
+#success-message {
+  margin-top: 10px;
+  color: green;
+  display: none;
+  text-align: center;
+}
+button {
+  width: 100%;
+  padding: 6px;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+  <h2>Student Admission Form</h2>
+  <form id="admissionForm">
+    <div class="form-group">
+      <label for="fullName">Full Name</label>
+      <input type="text" id="fullName">
+      <p id="fullNameError" class="error-message"></p>
+    </div>
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email">
+      <p id="emailError" class="error-message"></p>
+    </div>
+    <div class="form-group">
+      <label for="dateOfBirth">Date of Birth</label>
+      <input type="date" id="dateOfBirth">
+      <p id="dateOfBirthError" class="error-message"></p>
+    </div>
+    <div class="form-group">
+      <label for="course">Select Course</label>
+      <select id="course">
+        <option value="">-- Please Select --</option>
+        <option value="cs">Computer Science</option>
+        <option value="ba">Business Administration</option>
+        <option value="ee">Electrical Engineering</option>
+        <option value="ah">Arts & Humanities</option>
+      </select>
+      <p id="courseError" class="error-message"></p>
+    </div>
+    <div class="form-group">
+      <input type="checkbox" id="terms">
+      <label for="terms">I agree to the <a href="#">terms</a></label>
+      <p id="termsError" class="error-message"></p>
+    </div>
+    <button type="submit">Submit</button>
+  </form>
+  <div id="success-message">Form submitted successfully!</div>
+</div>
+
+<script>
+const form = document.getElementById("admissionForm");
+const successMessage = document.getElementById("success-message");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+  if (validateForm()) {
+    successMessage.style.display = "block";
+    form.reset();
+  } else {
+    successMessage.style.display = "none";
+  }
+});
+
+function validateForm() {
+  let valid = true;
+
+  const fullName = document.getElementById("fullName");
+  const email = document.getElementById("email");
+  const dob = document.getElementById("dateOfBirth");
+  const course = document.getElementById("course");
+  const terms = document.getElementById("terms");
+
+  document.getElementById("fullNameError").textContent = fullName.value ? "" : "Full name required.";
+  if (!fullName.value) valid = false;
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  document.getElementById("emailError").textContent = !email.value ? "Email required." : (!emailRegex.test(email.value) ? "Invalid email." : "");
+  if (!email.value || !emailRegex.test(email.value)) valid = false;
+
+  const today = new Date();
+  const selectedDate = new Date(dob.value);
+  document.getElementById("dateOfBirthError").textContent = !dob.value ? "Date of birth required." : (selectedDate > today ? "DOB cannot be in future." : "");
+  if (!dob.value || selectedDate > today) valid = false;
+
+  document.getElementById("courseError").textContent = course.value ? "" : "Select a course.";
+  if (!course.value) valid = false;
+
+  document.getElementById("termsError").textContent = terms.checked ? "" : "You must agree.";
+  if (!terms.checked) valid = false;
+
+  return valid;
+}
+</script>
+</body>
+</html>
